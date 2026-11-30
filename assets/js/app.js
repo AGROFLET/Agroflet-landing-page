@@ -1,24 +1,24 @@
 /* ═══════════════════════════════════════════════════════════
    AgroFlet — Landing Page Interactivity
    Features:
-   - Internationalization (ES / EN) with LocalStorage persistence
-   - Header scroll & active navigation tracking
-   - Mobile menu toggle & smooth anchor scrolling
-   - Hero canvas particle system (performance-optimized)
-   - Animated statistics counters
-   - Scroll reveal animations
-   - Touch & drag-enabled Testimonials carousel with auto-rotation
-   - Interactive 3D tilt effect (hover-only)
-   - Plan selection & Enterprise contact flow
-   - Authentication modal (Sign Up / Sign In) with live validation
-   - Password strength indicator & session persistence (LocalStorage)
-   - Video modal with auto-stop on close
-   - Legal (Privacy / Terms) & FAQ interactive modal
-   - Toast notification system
+- Internationalization (ES / EN) with LocalStorage persistence
+- Header scroll & active navigation tracking
+- Mobile menu toggle & smooth anchor scrolling
+- Hero canvas particle system (performance-optimized)
+- Animated statistics counters
+- Scroll reveal animations
+- Touch & drag-enabled Testimonials carousel with auto-rotation
+- Interactive 3D tilt effect (hover-only)
+- Plan selection external redirection & Enterprise contact scroll
+- Video modal with auto-stop on close
+- Legal (Privacy / Terms) & FAQ interactive modal
+- Contact form with LocalStorage demo persistence
    ═══════════════════════════════════════════════════════════ */
 
 document.addEventListener('DOMContentLoaded', () => {
   'use strict';
+
+  const SIGN_UP_URL = 'https://agroflet.github.io/Agroflet-frontend-application/iam/sign-up?segment=dispatcher';
 
   // ─── 1. Internationalization (ES/EN) ───
   const translations = {
@@ -48,8 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'nav.videos': 'Videos',
       'nav.signIn': 'Iniciar Sesión',
       'nav.signUp': 'Registrarse',
-      'nav.logout': 'Cerrar sesión',
-      'nav.greeting': 'Hola',
 
       'hero.badge': '🚀 Plataforma de trazabilidad agrícola #1 en Perú',
       'hero.title1': 'AgroFlet',
@@ -152,41 +150,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.faq': 'FAQ',
       'footer.rights': 'Todos los derechos reservados.',
 
-      'auth.signUpTitle': 'Crear cuenta',
-      'auth.signInTitle': 'Iniciar sesión',
-      'auth.name': 'Nombre completo',
-      'auth.namePlaceholder': 'Ej: Carlos Mendoza',
-      'auth.email': 'Correo electrónico',
-      'auth.emailPlaceholder': 'tu@email.com',
-      'auth.phone': 'Teléfono',
-      'auth.phonePlaceholder': '+51 999 999 999',
-      'auth.role': 'Tipo de usuario',
       'auth.roleSelect': 'Selecciona...',
       'auth.roleProducer': 'Productor',
       'auth.roleTransporter': 'Transportista',
       'auth.roleBuyer': 'Comprador mayorista',
-      'auth.password': 'Contraseña',
-      'auth.passwordPlaceholder': 'Mín. 8 caracteres',
-      'auth.passwordSignInPlaceholder': 'Tu contraseña',
-      'auth.signUpBtn': 'Crear cuenta',
-      'auth.signInBtn': 'Iniciar sesión',
-      'auth.haveAccount': '¿Ya tienes cuenta?',
-      'auth.switchSignIn': 'Inicia sesión',
-      'auth.noAccount': '¿No tienes cuenta?',
-      'auth.switchSignUp': 'Regístrate',
-
-      'toast.signUpSuccess': '¡Cuenta creada exitosamente! Bienvenido a AgroFlet.',
-      'toast.signInSuccess': '¡Sesión iniciada con éxito!',
-      'toast.logout': 'Sesión cerrada correctamente.',
-      'toast.planSelected': 'Plan seleccionado. Por favor completa tu registro.',
-      'toast.salesContact': 'Nuestro equipo comercial se contactará contigo a la brevedad.',
-
-      'validation.nameShort': 'El nombre debe tener al menos 3 caracteres',
-      'validation.emailInvalid': 'Ingresa un correo electrónico válido',
-      'validation.phoneInvalid': 'Ingresa un teléfono válido (ej: +51 999 999 999)',
-      'validation.passwordShort': 'La contraseña debe tener mínimo 8 caracteres',
-      'validation.passwordRequired': 'Ingresa tu contraseña para continuar',
-      'validation.roleRequired': 'Por favor selecciona tu tipo de usuario',
 
       'faq.title': 'Preguntas Frecuentes (FAQ)',
       'privacy.title': 'Política de Privacidad',
@@ -218,8 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
       'nav.videos': 'Videos',
       'nav.signIn': 'Sign In',
       'nav.signUp': 'Sign Up',
-      'nav.logout': 'Sign Out',
-      'nav.greeting': 'Hello',
 
       'hero.badge': '🚀 #1 Agricultural Traceability Platform in Peru',
       'hero.title1': 'AgroFlet',
@@ -322,41 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
       'footer.faq': 'FAQ',
       'footer.rights': 'All rights reserved.',
 
-      'auth.signUpTitle': 'Create account',
-      'auth.signInTitle': 'Sign in',
-      'auth.name': 'Full name',
-      'auth.namePlaceholder': 'E.g.: Carlos Mendoza',
-      'auth.email': 'Email address',
-      'auth.emailPlaceholder': 'you@email.com',
-      'auth.phone': 'Phone number',
-      'auth.phonePlaceholder': '+51 999 999 999',
-      'auth.role': 'User type',
       'auth.roleSelect': 'Select...',
       'auth.roleProducer': 'Producer',
       'auth.roleTransporter': 'Transporter',
       'auth.roleBuyer': 'Wholesale buyer',
-      'auth.password': 'Password',
-      'auth.passwordPlaceholder': 'Min. 8 characters',
-      'auth.passwordSignInPlaceholder': 'Your password',
-      'auth.signUpBtn': 'Create account',
-      'auth.signInBtn': 'Sign in',
-      'auth.haveAccount': 'Already have an account?',
-      'auth.switchSignIn': 'Sign in',
-      'auth.noAccount': "Don't have an account?",
-      'auth.switchSignUp': 'Sign up',
-
-      'toast.signUpSuccess': 'Account created successfully! Welcome to AgroFlet.',
-      'toast.signInSuccess': 'Signed in successfully!',
-      'toast.logout': 'Signed out successfully.',
-      'toast.planSelected': 'Plan selected. Please complete your registration.',
-      'toast.salesContact': 'Our sales team will reach out to you shortly.',
-
-      'validation.nameShort': 'Name must be at least 3 characters',
-      'validation.emailInvalid': 'Please enter a valid email address',
-      'validation.phoneInvalid': 'Please enter a valid phone number',
-      'validation.passwordShort': 'Password must be at least 8 characters',
-      'validation.passwordRequired': 'Please enter your password to continue',
-      'validation.roleRequired': 'Please select your user type',
 
       'faq.title': 'Frequently Asked Questions (FAQ)',
       'privacy.title': 'Privacy Policy',
@@ -380,25 +314,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Update form placeholders
-    const nameInput = document.getElementById('signUpName');
-    if (nameInput) nameInput.placeholder = translations[lang]['auth.namePlaceholder'];
-
-    const emailSignUp = document.getElementById('signUpEmail');
-    if (emailSignUp) emailSignUp.placeholder = translations[lang]['auth.emailPlaceholder'];
-
-    const phoneInput = document.getElementById('signUpPhone');
-    if (phoneInput) phoneInput.placeholder = translations[lang]['auth.phonePlaceholder'];
-
-    const passSignUp = document.getElementById('signUpPassword');
-    if (passSignUp) passSignUp.placeholder = translations[lang]['auth.passwordPlaceholder'];
-
-    const emailSignIn = document.getElementById('signInEmail');
-    if (emailSignIn) emailSignIn.placeholder = translations[lang]['auth.emailPlaceholder'];
-
-    const passSignIn = document.getElementById('signInPassword');
-    if (passSignIn) passSignIn.placeholder = translations[lang]['auth.passwordSignInPlaceholder'];
-
     // Update language toggle button label
     const langLabel = document.getElementById('langLabel');
     if (langLabel) langLabel.textContent = lang.toUpperCase();
@@ -412,9 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Keep contact validation messages in the selected language.
     validateContactFields();
-
-    // Refresh user session display if logged in
-    renderUserSession();
   }
 
   // Language toggle button listener
@@ -466,13 +378,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // ─── 3. Mobile Menu Handling ───
   const burger = document.getElementById('burgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenuBtn = document.getElementById('closeMenuBtn');
+  const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
 
   function closeMobileMenu() {
-    if (mobileMenu && burger) {
+    if (mobileMenu) {
       mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    if (burger) {
       burger.classList.remove('active');
       burger.setAttribute('aria-expanded', 'false');
-      document.body.style.overflow = '';
     }
   }
 
@@ -489,6 +405,9 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', closeMobileMenu);
     });
   }
+
+  if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
+  if (mobileMenuBackdrop) mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
 
   // ─── 4. Smooth Anchor Scroll ───
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -582,7 +501,7 @@ document.addEventListener('DOMContentLoaded', () => {
       function update(currentTime) {
         const elapsed = currentTime - startTime;
         const progress = Math.min(elapsed / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        const eased = 1 - Math.pow(1 - progress, 3);
         const current = Math.floor(eased * target);
 
         counter.textContent = current.toLocaleString();
@@ -733,7 +652,6 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Auto-advance
     function startAutoSlide() {
       stopAutoSlide();
       carouselInterval = setInterval(() => {
@@ -749,7 +667,6 @@ document.addEventListener('DOMContentLoaded', () => {
     carouselEl.addEventListener('mouseenter', stopAutoSlide);
     carouselEl.addEventListener('mouseleave', startAutoSlide);
 
-    // Touch & Swipe gestures for mobile
     let touchStartX = 0;
     let touchStartY = 0;
     let touchEndX = 0;
@@ -768,7 +685,6 @@ document.addEventListener('DOMContentLoaded', () => {
       startAutoSlide();
     }, { passive: true });
 
-    // Mouse drag support for desktop
     let isDragging = false;
     let mouseStartX = 0;
 
@@ -777,7 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mouseStartX = e.clientX;
       stopAutoSlide();
     });
-    
+
     window.addEventListener('mouseup', (e) => {
       if (!isDragging) return;
       isDragging = false;
@@ -797,7 +713,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const diffY = touchEndY - touchStartY;
       const total = getTotalSlides();
 
-      // Only trigger horizontal swipe if movement was predominantly horizontal
       if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 40) {
         if (diffX < 0) {
           goToSlide((currentSlide + 1) % total);
@@ -812,401 +727,23 @@ document.addEventListener('DOMContentLoaded', () => {
     startAutoSlide();
   }
 
-  // ─── 10. Toast Notification System ───
-  function showToast(message, type = 'success') {
-    const existing = document.querySelector('.toast');
-    if (existing) existing.remove();
-
-    const toast = document.createElement('div');
-    toast.className = 'toast';
-    toast.setAttribute('role', 'alert');
-    const icon = type === 'success' ? '✓' : 'ℹ';
-    toast.innerHTML = `<span class="toast__icon">${icon}</span> <span>${message}</span>`;
-    document.body.appendChild(toast);
-
-    requestAnimationFrame(() => {
-      toast.classList.add('show');
-    });
-
-    setTimeout(() => {
-      toast.classList.remove('show');
-      setTimeout(() => toast.remove(), 400);
-    }, 3500);
-  }
-
-  // ─── 11. Auth Modal & Session Management ───
-  const authModal = document.getElementById('authModal');
-  const signUpForm = document.getElementById('signUpForm');
-  const signInForm = document.getElementById('signInForm');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalClose = document.getElementById('modalClose');
-  const modalBackdrop = document.getElementById('modalBackdrop');
-
-  function openAuthModal(mode = 'signUp', preselectedPlan = null) {
-    if (!authModal) return;
-    closeMobileMenu();
-
-    authModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
-
-    // Clear previous errors
-    clearFormErrors(signUpForm);
-    clearFormErrors(signInForm);
-
-    if (mode === 'signUp') {
-      if (signUpForm) signUpForm.style.display = 'block';
-      if (signInForm) signInForm.style.display = 'none';
-      if (modalTitle) {
-        modalTitle.setAttribute('data-i18n', 'auth.signUpTitle');
-        modalTitle.textContent = translations[currentLang]['auth.signUpTitle'];
-        if (preselectedPlan) {
-          modalTitle.textContent += ` (${preselectedPlan})`;
-        }
-      }
-      // Focus first input
-      setTimeout(() => {
-        const firstInput = document.getElementById('signUpName');
-        if (firstInput) firstInput.focus();
-      }, 200);
-    } else {
-      if (signUpForm) signUpForm.style.display = 'none';
-      if (signInForm) signInForm.style.display = 'block';
-      if (modalTitle) {
-        modalTitle.setAttribute('data-i18n', 'auth.signInTitle');
-        modalTitle.textContent = translations[currentLang]['auth.signInTitle'];
-      }
-      setTimeout(() => {
-        const firstInput = document.getElementById('signInEmail');
-        if (firstInput) firstInput.focus();
-      }, 200);
-    }
-  }
-
-  function closeAuthModal() {
-    if (authModal) {
-      authModal.classList.remove('open');
-      document.body.style.overflow = '';
-    }
-  }
-
-  if (modalClose) modalClose.addEventListener('click', closeAuthModal);
-  if (modalBackdrop) modalBackdrop.addEventListener('click', closeAuthModal);
-
-  // Switch between Sign In and Sign Up inside modal
-  const switchToSignIn = document.getElementById('switchToSignIn');
-  if (switchToSignIn) {
-    switchToSignIn.addEventListener('click', (e) => {
-      e.preventDefault();
-      openAuthModal('signIn');
-    });
-  }
-
-  const switchToSignUp = document.getElementById('switchToSignUp');
-  if (switchToSignUp) {
-    switchToSignUp.addEventListener('click', (e) => {
-      e.preventDefault();
-      openAuthModal('signUp');
-    });
-  }
-
-  // Open modal button triggers
-  ['btnSignUp', 'btnSignUpMobile', 'btnCtaHero'].forEach(id => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener('click', () => openAuthModal('signUp'));
-  });
-
-  ['btnSignIn', 'btnSignInMobile'].forEach(id => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener('click', () => openAuthModal('signIn'));
-  });
-
-  // ─── 12. Plan Selection Interaction ───
-  const planButtons = document.querySelectorAll('.plans__grid .btn');
-  planButtons.forEach(btn => {
+  // ─── 10. Plan Selection Redirection ───
+  document.querySelectorAll('.plans__grid .btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      const planCard = btn.closest('.plan-card');
-      const planNameEl = planCard ? planCard.querySelector('.plan-card__name') : null;
-      const planName = planNameEl ? planNameEl.textContent.trim() : 'Plan';
-
       if (btn.getAttribute('data-i18n') === 'plans.ctaPro') {
-        showToast(translations[currentLang]['toast.salesContact'], 'info');
-        openAuthModal('signUp', 'Enterprise / ' + planName);
-      } else {
-        showToast(translations[currentLang]['toast.planSelected'], 'success');
-        openAuthModal('signUp', planName);
-      }
-    });
-  });
-
-  // ─── 13. Form Validation & User Session Simulation ───
-  function clearFormErrors(form) {
-    if (!form) return;
-    form.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
-    form.querySelectorAll('.auth-form__error').forEach(el => el.textContent = '');
-  }
-
-  function validateEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-  }
-
-  function validatePhone(phone) {
-    const cleaned = phone.replace(/[\s\-\(\)]/g, '');
-    return /^\+?[0-9]{7,15}$/.test(cleaned);
-  }
-
-  function getPasswordStrength(password) {
-    let score = 0;
-    if (password.length >= 8) score++;
-    if (password.length >= 12) score++;
-    if (/[A-Z]/.test(password)) score++;
-    if (/[0-9]/.test(password)) score++;
-    if (/[^A-Za-z0-9]/.test(password)) score++;
-    return Math.min(score, 4);
-  }
-
-  // Password strength meter
-  const passwordInput = document.getElementById('signUpPassword');
-  if (passwordInput) {
-    passwordInput.addEventListener('input', () => {
-      const strength = getPasswordStrength(passwordInput.value);
-      const bar = document.querySelector('.auth-form__strength-bar');
-      if (bar) {
-        const colors = ['#E74C3C', '#E67E22', '#F1C40F', '#2ECC71', '#27AE60'];
-        const widths = [15, 35, 60, 85, 100];
-        bar.style.width = passwordInput.value ? `${widths[strength]}%` : '0';
-        bar.style.background = colors[strength];
-      }
-    });
-  }
-
-  // Live input error cleanup
-  ['signUpName', 'signUpEmail', 'signUpPhone', 'signUpPassword', 'signInEmail', 'signInPassword'].forEach(id => {
-    const input = document.getElementById(id);
-    const errorEl = document.getElementById(id + 'Error');
-    if (input && errorEl) {
-      input.addEventListener('input', () => {
-        if (input.classList.contains('error')) {
-          input.classList.remove('error');
-          errorEl.textContent = '';
+        const contactSection = document.getElementById('contact');
+        if (contactSection) {
+          const headerHeight = header ? header.offsetHeight : 80;
+          const targetTop = contactSection.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+          return;
         }
-      });
-    }
+      }
+      window.location.href = SIGN_UP_URL;
+    });
   });
 
-  // User session state handling
-  function getUserSession() {
-    try {
-      const raw = localStorage.getItem('agroflet_user');
-      return raw ? JSON.parse(raw) : null;
-    } catch (e) {
-      return null;
-    }
-  }
-
-  function saveUserSession(userData) {
-    localStorage.setItem('agroflet_user', JSON.stringify(userData));
-    renderUserSession();
-  }
-
-  function clearUserSession() {
-    localStorage.removeItem('agroflet_user');
-    renderUserSession();
-    showToast(translations[currentLang]['toast.logout'], 'info');
-  }
-
-  function renderUserSession() {
-    const user = getUserSession();
-    const btnSignIn = document.getElementById('btnSignIn');
-    const btnSignUp = document.getElementById('btnSignUp');
-    const btnSignInMobile = document.getElementById('btnSignInMobile');
-    const btnSignUpMobile = document.getElementById('btnSignUpMobile');
-
-    if (user && user.name) {
-      const firstName = user.name.split(' ')[0];
-      const greetingText = `${translations[currentLang]['nav.greeting']}, ${firstName}`;
-
-      // Desktop Navbar
-      if (btnSignIn && btnSignUp) {
-        btnSignIn.textContent = `👤 ${greetingText}`;
-        btnSignIn.onclick = () => showToast(`${greetingText}! Rol: ${user.role || 'Usuario'}`, 'info');
-
-        btnSignUp.textContent = translations[currentLang]['nav.logout'];
-        btnSignUp.className = 'btn btn--outline btn--sm';
-        btnSignUp.onclick = clearUserSession;
-      }
-
-      // Mobile Menu
-      if (btnSignInMobile && btnSignUpMobile) {
-        btnSignInMobile.textContent = `👤 ${greetingText}`;
-        btnSignInMobile.onclick = () => showToast(`${greetingText}!`, 'info');
-
-        btnSignUpMobile.textContent = translations[currentLang]['nav.logout'];
-        btnSignUpMobile.onclick = () => {
-          closeMobileMenu();
-          clearUserSession();
-        };
-      }
-    } else {
-      // Restore default buttons
-      if (btnSignIn && btnSignUp) {
-        btnSignIn.textContent = translations[currentLang]['nav.signIn'];
-        btnSignIn.className = 'btn btn--outline btn--sm';
-        btnSignIn.onclick = () => openAuthModal('signIn');
-
-        btnSignUp.textContent = translations[currentLang]['nav.signUp'];
-        btnSignUp.className = 'btn btn--primary btn--sm';
-        btnSignUp.onclick = () => openAuthModal('signUp');
-      }
-
-      if (btnSignInMobile && btnSignUpMobile) {
-        btnSignInMobile.textContent = translations[currentLang]['nav.signIn'];
-        btnSignInMobile.onclick = () => openAuthModal('signIn');
-
-        btnSignUpMobile.textContent = translations[currentLang]['nav.signUp'];
-        btnSignUpMobile.onclick = () => openAuthModal('signUp');
-      }
-    }
-  }
-
-  // Sign Up submission
-  if (signUpForm) {
-    signUpForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let valid = true;
-
-      const name = document.getElementById('signUpName');
-      const nameError = document.getElementById('signUpNameError');
-      if (name.value.trim().length < 3) {
-        nameError.textContent = translations[currentLang]['validation.nameShort'];
-        name.classList.add('error');
-        valid = false;
-      } else {
-        nameError.textContent = '';
-        name.classList.remove('error');
-      }
-
-      const email = document.getElementById('signUpEmail');
-      const emailError = document.getElementById('signUpEmailError');
-      if (!validateEmail(email.value)) {
-        emailError.textContent = translations[currentLang]['validation.emailInvalid'];
-        email.classList.add('error');
-        valid = false;
-      } else {
-        emailError.textContent = '';
-        email.classList.remove('error');
-      }
-
-      const phone = document.getElementById('signUpPhone');
-      const phoneError = document.getElementById('signUpPhoneError');
-      if (!validatePhone(phone.value)) {
-        phoneError.textContent = translations[currentLang]['validation.phoneInvalid'];
-        phone.classList.add('error');
-        valid = false;
-      } else {
-        phoneError.textContent = '';
-        phone.classList.remove('error');
-      }
-
-      const role = document.getElementById('signUpRole');
-      if (!role.value) {
-        role.classList.add('error');
-        valid = false;
-      } else {
-        role.classList.remove('error');
-      }
-
-      const password = document.getElementById('signUpPassword');
-      const passwordError = document.getElementById('signUpPasswordError');
-      if (password.value.length < 8) {
-        passwordError.textContent = translations[currentLang]['validation.passwordShort'];
-        password.classList.add('error');
-        valid = false;
-      } else {
-        passwordError.textContent = '';
-        password.classList.remove('error');
-      }
-
-      if (valid) {
-        const submitBtn = signUpForm.querySelector('button[type="submit"]');
-        submitBtn.disabled = true;
-        submitBtn.textContent = currentLang === 'es' ? 'Creando cuenta...' : 'Creating account...';
-
-        setTimeout(() => {
-          saveUserSession({
-            name: name.value.trim(),
-            email: email.value.trim(),
-            phone: phone.value.trim(),
-            role: role.options[role.selectedIndex].text
-          });
-
-          closeAuthModal();
-          showToast(translations[currentLang]['toast.signUpSuccess']);
-          signUpForm.reset();
-          submitBtn.disabled = false;
-          submitBtn.textContent = translations[currentLang]['auth.signUpBtn'];
-
-          const strengthBar = document.querySelector('.auth-form__strength-bar');
-          if (strengthBar) strengthBar.style.width = '0';
-        }, 1200);
-      }
-    });
-  }
-
-  // Sign In submission
-  if (signInForm) {
-    signInForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      let valid = true;
-
-      const email = document.getElementById('signInEmail');
-      const emailError = document.getElementById('signInEmailError');
-      if (!validateEmail(email.value)) {
-        emailError.textContent = translations[currentLang]['validation.emailInvalid'];
-        email.classList.add('error');
-        valid = false;
-      } else {
-        emailError.textContent = '';
-        email.classList.remove('error');
-      }
-
-      const password = document.getElementById('signInPassword');
-      const passwordError = document.getElementById('signInPasswordError');
-      if (!password.value) {
-        passwordError.textContent = translations[currentLang]['validation.passwordRequired'];
-        password.classList.add('error');
-        valid = false;
-      } else {
-        passwordError.textContent = '';
-        password.classList.remove('error');
-      }
-
-      if (valid) {
-        const submitBtn = signInForm.querySelector('button[type="submit"]');
-        submitBtn.disabled = true;
-        submitBtn.textContent = currentLang === 'es' ? 'Verificando...' : 'Verifying...';
-
-        setTimeout(() => {
-          // Check if previous registration exists, or default to mock
-          const existing = getUserSession();
-          const userName = existing && existing.email === email.value.trim() ? existing.name : email.value.split('@')[0];
-
-          saveUserSession({
-            name: userName,
-            email: email.value.trim(),
-            role: existing ? existing.role : 'Productor'
-          });
-
-          closeAuthModal();
-          showToast(translations[currentLang]['toast.signInSuccess']);
-          signInForm.reset();
-          submitBtn.disabled = false;
-          submitBtn.textContent = translations[currentLang]['auth.signInBtn'];
-        }, 1000);
-      }
-    });
-  }
-
-  // ─── 14. Video Modal with Auto-Stop ───
+  // ─── 11. Video Modal with Auto-Stop ───
   const videoModal = document.getElementById('videoModal');
   const videoIframe = document.getElementById('videoIframe');
   const videoModalClose = document.getElementById('videoModalClose');
@@ -1239,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (videoModalClose) videoModalClose.addEventListener('click', closeVideoModal);
   if (videoModalBackdrop) videoModalBackdrop.addEventListener('click', closeVideoModal);
 
-  // ─── 15. Legal & FAQ Interactive Modal ───
+  // ─── 12. Legal & FAQ Interactive Modal ───
   function openInfoModal(type) {
     let modal = document.getElementById('infoModal');
     if (!modal) {
@@ -1356,17 +893,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ─── 16. Global Escape Key Listener ───
+  // ─── 13. Global Escape Key Listener ───
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeAuthModal();
       closeVideoModal();
       closeInfoModal();
       closeMobileMenu();
     }
   });
 
-  // ─── 17. Parallax Effect on Hero Content ───
+  // ─── 14. Parallax Effect on Hero Content ───
   window.addEventListener('scroll', () => {
     const scrollY = window.scrollY;
     const heroContent = document.querySelector('.hero__content');
@@ -1376,7 +912,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }, { passive: true });
 
-  // UH28 — Store demonstration enquiries locally, without changing the auth flow.
+  // ─── 15. Contact Form (Demo LocalStorage) ───
   const contactForm = document.getElementById('contactForm');
   const contactStatus = document.getElementById('contactStatus');
   const contactStorageKey = 'agroflet_contacts';
@@ -1432,7 +968,6 @@ document.addEventListener('DOMContentLoaded', () => {
         contactStatus.setAttribute('data-i18n', 'contact.success');
         contactStatus.textContent = translations[currentLang]['contact.success'];
       } catch (error) {
-        // Keep the entered details so the visitor can retry after a storage error.
         contactStatus.classList.add('contact-form__status--error');
         contactStatus.setAttribute('data-i18n', 'contact.error');
         contactStatus.textContent = translations[currentLang]['contact.error'];
@@ -1440,40 +975,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ─── 18. Initialize System ───
+  // ─── 16. Initialize System ───
   setLanguage(currentLang);
   handleScroll();
   updateActiveNav();
-  renderUserSession();
-});
-document.addEventListener('DOMContentLoaded', () => {
-  const mobileMenu = document.getElementById('mobileMenu');
-  const burgerBtn = document.getElementById('burgerBtn');
-  const closeMenuBtn = document.getElementById('closeMenuBtn');
-  const mobileMenuBackdrop = document.getElementById('mobileMenuBackdrop');
-  const mobileNavLinks = mobileMenu.querySelectorAll('.nav-link');
-
-  // 1. Abrir el menú y bloquear el fondo
-  if(burgerBtn) {
-    burgerBtn.addEventListener('click', () => {
-      mobileMenu.classList.add('open');
-      document.body.style.overflow = 'hidden'; 
-    });
-  }
-
-  // 2. Función para cerrar y liberar la pantalla (Solución al bug)
-  function closeMobileMenu() {
-    if(mobileMenu) {
-      mobileMenu.classList.remove('open');
-      document.body.style.overflow = ''; 
-    }
-  }
-
-  // 3. Ejecutar el cierre al tocar la "X", el fondo oscuro, o un enlace
-  if(closeMenuBtn) closeMenuBtn.addEventListener('click', closeMobileMenu);
-  if(mobileMenuBackdrop) mobileMenuBackdrop.addEventListener('click', closeMobileMenu);
-
-  mobileNavLinks.forEach(link => {
-    link.addEventListener('click', closeMobileMenu);
-  });
 });
