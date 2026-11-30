@@ -40,35 +40,39 @@
           <span class="lang-toggle__flag">🌐</span>
           <span class="lang-toggle__label" id="langLabel">ES</span>
         </button>
-        <button class="btn btn--outline btn--sm" id="btnSignIn" data-i18n="nav.signIn">Iniciar Sesión</button>
-        <button class="btn btn--primary btn--sm" id="btnSignUp" data-i18n="nav.signUp">Registrarse</button>
+        <a href="https://agroflet.github.io/Agroflet-frontend-application/iam/sign-in?segment=dispatcher"
+          class="btn btn--outline btn--sm" data-i18n="nav.signIn">Iniciar Sesión</a>
+        <a href="https://agroflet.github.io/Agroflet-frontend-application/iam/sign-up?segment=dispatcher"
+          class="btn btn--primary btn--sm" data-i18n="nav.signUp">Registrarse</a>
         <button class="header__burger" id="burgerBtn" aria-label="Abrir menú" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
 
-<!-- Mobile menu overlay (Modal Style) -->
-<div class="modal" id="mobileMenu">
-  <div class="modal__backdrop" id="mobileMenuBackdrop"></div>
-  <div class="modal__content modal__content--menu">
-    <button class="modal__close" id="closeMenuBtn" aria-label="Cerrar">&times;</button>
-    
-    <ul class="mobile-menu__links">
-      <li><a href="#hero" class="nav-link active" data-i18n="nav.home">Inicio</a></li>
-      <li><a href="#plans" class="nav-link" data-i18n="nav.plans">Planes</a></li>
-      <li><a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Testimonios</a></li>
-      <li><a href="#what-we-solve" class="nav-link" data-i18n="nav.whatWeSolve">La App</a></li>
-      <li><a href="#team" class="nav-link" data-i18n="nav.team">Equipo</a></li>
-      <li><a href="#videos" class="nav-link" data-i18n="nav.videos">Videos</a></li>
-    </ul>
-    
-    <div class="mobile-menu__actions">
-      <button class="btn btn--outline" id="btnSignInMobile" data-i18n="nav.signIn">Iniciar Sesión</button>
-      <button class="btn btn--primary" id="btnSignUpMobile" data-i18n="nav.signUp">Registrarse</button>
+    <!-- Mobile menu overlay (Modal Style) -->
+    <div class="modal" id="mobileMenu">
+      <div class="modal__backdrop" id="mobileMenuBackdrop"></div>
+      <div class="modal__content modal__content--menu">
+        <button class="modal__close" id="closeMenuBtn" aria-label="Cerrar">&times;</button>
+
+        <ul class="mobile-menu__links">
+          <li><a href="#hero" class="nav-link active" data-i18n="nav.home">Inicio</a></li>
+          <li><a href="#plans" class="nav-link" data-i18n="nav.plans">Planes</a></li>
+          <li><a href="#testimonials" class="nav-link" data-i18n="nav.testimonials">Testimonios</a></li>
+          <li><a href="#what-we-solve" class="nav-link" data-i18n="nav.whatWeSolve">La App</a></li>
+          <li><a href="#team" class="nav-link" data-i18n="nav.team">Equipo</a></li>
+          <li><a href="#videos" class="nav-link" data-i18n="nav.videos">Videos</a></li>
+        </ul>
+
+        <div class="mobile-menu__actions">
+          <a href="https://agroflet.github.io/Agroflet-frontend-application/iam/sign-in?segment=dispatcher"
+            class="btn btn--outline" data-i18n="nav.signIn">Iniciar Sesión</a>
+          <a href="https://agroflet.github.io/Agroflet-frontend-application/iam/sign-up?segment=dispatcher"
+            class="btn btn--primary" data-i18n="nav.signUp">Registrarse</a>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
   </header>
 
   <main>
@@ -105,7 +109,8 @@
         </h1>
         <p class="hero__subtitle" data-i18n="hero.subtitle">Confianza, transparencia y eficiencia en cada envío.</p>
         <div class="hero__cta-group">
-          <button class="btn btn--primary btn--lg btn--glow" id="btnCtaHero" data-i18n="hero.cta">Empieza ahora</button>
+          <a href="https://agroflet.github.io/Agroflet-frontend-application/iam/sign-up?segment=dispatcher"
+            class="btn btn--primary btn--lg btn--glow" data-i18n="hero.cta">Empieza ahora</a>
           <button class="btn btn--ghost btn--lg" id="btnCtaLearn" data-i18n="hero.ctaLearn">Conoce más ↓</button>
         </div>
         <div class="hero__stats">
@@ -343,7 +348,7 @@
             </div>
             <h3 class="solve-card__title" data-i18n="solve.c1.title">Seguimiento y Trazabilidad en Ruta</h3>
             <p class="solve-card__desc" data-i18n="solve.c1.desc">Visualiza la ruta planificada y las posiciones
-               reportadas de cada envío con fecha y hora actualizada, sin necesidad de hardware GPS costoso.</p>
+              reportadas de cada envío con fecha y hora actualizada, sin necesidad de hardware GPS costoso.</p>
           </div>
 
           <div class="solve-card" data-tilt>
@@ -358,7 +363,7 @@
               </svg>
             </div>
             <h3 class="solve-card__title" data-i18n="solve.c2.title">Gestión Centralizada de Envíos</h3>
-            <p class="solve-card__desc" data-i18n="solve.c2.desc">Registra y programa operaciones de transporte 
+            <p class="solve-card__desc" data-i18n="solve.c2.desc">Registra y programa operaciones de transporte
               asignando carga, ruta, vehículo y conductor en un solo lugar, dejando atrás los cuadernos y llamadas.</p>
           </div>
 
@@ -376,8 +381,9 @@
               </svg>
             </div>
             <h3 class="solve-card__title" data-i18n="solve.c3.title">Alertas de Incidencias y ETA</h3>
-            <p class="solve-card__desc" data-i18n="solve.c3.desc">Recibe notificaciones inmediatas ante 
-              bloqueos viales o fallas mecánicas con recálculo automático de la hora estimada de llegada (ETA) para evitar mermas.</p>
+            <p class="solve-card__desc" data-i18n="solve.c3.desc">Recibe notificaciones inmediatas ante
+              bloqueos viales o fallas mecánicas con recálculo automático de la hora estimada de llegada (ETA) para
+              evitar mermas.</p>
           </div>
 
           <div class="solve-card" data-tilt>
@@ -392,8 +398,9 @@
               </svg>
             </div>
             <h3 class="solve-card__title" data-i18n="solve.c4.title">Historial y Auditoría de Viajes</h3>
-            <p class="solve-card__desc" data-i18n="solve.c4.desc">Consulta el recorrido previsto y filtra el 
-              historial completo de operaciones e incidencias para evaluar tiempos de entrega y respaldar cada traslado.</p>
+            <p class="solve-card__desc" data-i18n="solve.c4.desc">Consulta el recorrido previsto y filtra el
+              historial completo de operaciones e incidencias para evaluar tiempos de entrega y respaldar cada traslado.
+            </p>
           </div>
 
           <div class="solve-card" data-tilt>
@@ -605,12 +612,14 @@
               <textarea id="contactMessage" name="message" rows="5" required minlength="10" maxlength="2000"></textarea>
             </div>
           </div>
-          <p id="contactNotice" class="contact-form__notice" data-i18n="contact.notice">Demo: tus datos se guardan únicamente en este navegador. No se envían al equipo de AgroFlet.</p>
+          <p id="contactNotice" class="contact-form__notice" data-i18n="contact.notice">Demo: tus datos se guardan
+            únicamente en este navegador. No se envían al equipo de AgroFlet.</p>
           <label class="contact-form__consent" for="contactConsent">
             <input id="contactConsent" name="consent" type="checkbox" required />
             <span data-i18n="contact.consent">Acepto guardar mis datos en este navegador para esta demostración. *</span>
           </label>
-          <button type="submit" class="btn btn--primary btn--full btn--lg" data-i18n="contact.submit">Guardar mis datos</button>
+          <button type="submit" class="btn btn--primary btn--full btn--lg" data-i18n="contact.submit">Guardar mis
+            datos</button>
           <p id="contactStatus" class="contact-form__status" role="status" aria-live="polite" aria-atomic="true"></p>
         </form>
       </div>
@@ -682,84 +691,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- ═══════════════════════════════════════════ -->
-  <!-- AUTH MODAL                                  -->
-  <!-- ═══════════════════════════════════════════ -->
-  <div class="modal" id="authModal">
-    <div class="modal__backdrop" id="modalBackdrop"></div>
-    <div class="modal__content">
-      <button class="modal__close" id="modalClose" aria-label="Cerrar">&times;</button>
-      <div class="modal__header">
-        <img src="assets/images/logo.jpg" alt="AgroFlet" width="48" height="48" />
-        <h2 class="modal__title" id="modalTitle" data-i18n="auth.signUpTitle">Crear cuenta</h2>
-      </div>
-
-      <!-- Sign Up Form -->
-      <form class="auth-form" id="signUpForm">
-        <div class="auth-form__group">
-          <label for="signUpName" data-i18n="auth.name">Nombre completo</label>
-          <input type="text" id="signUpName" required placeholder="Ej: Carlos Mendoza" autocomplete="name" />
-          <span class="auth-form__error" id="signUpNameError"></span>
-        </div>
-        <div class="auth-form__group">
-          <label for="signUpEmail" data-i18n="auth.email">Correo electrónico</label>
-          <input type="email" id="signUpEmail" required placeholder="tu@email.com" autocomplete="email" />
-          <span class="auth-form__error" id="signUpEmailError"></span>
-        </div>
-        <div class="auth-form__group">
-          <label for="signUpPhone" data-i18n="auth.phone">Teléfono</label>
-          <input type="tel" id="signUpPhone" required placeholder="+51 999 999 999" autocomplete="tel" />
-          <span class="auth-form__error" id="signUpPhoneError"></span>
-        </div>
-        <div class="auth-form__group">
-          <label for="signUpRole" data-i18n="auth.role">Tipo de usuario</label>
-          <select id="signUpRole" required>
-            <option value="" data-i18n="auth.roleSelect">Selecciona...</option>
-            <option value="producer" data-i18n="auth.roleProducer">Productor</option>
-            <option value="transporter" data-i18n="auth.roleTransporter">Transportista</option>
-            <option value="buyer" data-i18n="auth.roleBuyer">Comprador mayorista</option>
-          </select>
-        </div>
-        <div class="auth-form__group">
-          <label for="signUpPassword" data-i18n="auth.password">Contraseña</label>
-          <input type="password" id="signUpPassword" required minlength="8" placeholder="Mín. 8 caracteres"
-            autocomplete="new-password" />
-          <div class="auth-form__strength" id="passwordStrength">
-            <div class="auth-form__strength-bar"></div>
-          </div>
-          <span class="auth-form__error" id="signUpPasswordError"></span>
-        </div>
-        <button type="submit" class="btn btn--primary btn--full btn--lg" data-i18n="auth.signUpBtn">Crear
-          cuenta</button>
-        <p class="auth-form__switch">
-          <span data-i18n="auth.haveAccount">¿Ya tienes cuenta?</span>
-          <a href="#" id="switchToSignIn" data-i18n="auth.switchSignIn">Inicia sesión</a>
-        </p>
-      </form>
-
-      <!-- Sign In Form -->
-      <form class="auth-form" id="signInForm" style="display:none;">
-        <div class="auth-form__group">
-          <label for="signInEmail" data-i18n="auth.email">Correo electrónico</label>
-          <input type="email" id="signInEmail" required placeholder="tu@email.com" autocomplete="email" />
-          <span class="auth-form__error" id="signInEmailError"></span>
-        </div>
-        <div class="auth-form__group">
-          <label for="signInPassword" data-i18n="auth.password">Contraseña</label>
-          <input type="password" id="signInPassword" required placeholder="Tu contraseña"
-            autocomplete="current-password" />
-          <span class="auth-form__error" id="signInPasswordError"></span>
-        </div>
-        <button type="submit" class="btn btn--primary btn--full btn--lg" data-i18n="auth.signInBtn">Iniciar
-          sesión</button>
-        <p class="auth-form__switch">
-          <span data-i18n="auth.noAccount">¿No tienes cuenta?</span>
-          <a href="#" id="switchToSignUp" data-i18n="auth.switchSignUp">Regístrate</a>
-        </p>
-      </form>
-    </div>
-  </div>
 
   <!-- ═══════════════════════════════════════════ -->
   <!-- VIDEO MODAL                                 -->
