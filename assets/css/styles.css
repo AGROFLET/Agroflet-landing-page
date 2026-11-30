@@ -329,9 +329,9 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 .lang-toggle:hover { background: rgba(255,255,255,0.2); }
 .header.scrolled .lang-toggle:hover { background: var(--gray-200); }
 
-#btnSignIn, #btnSignUp { display: none; }
+.header__actions .btn { display: none; }
 @media (min-width: 1024px) {
-  #btnSignIn, #btnSignUp { display: inline-flex; }
+  .header__actions .btn { display: inline-flex; }
 }
 
 .header.scrolled .btn--outline {
@@ -390,7 +390,7 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
   align-items: center;
   justify-content: center;
   gap: 2rem;
-  
+
   /* Animación y ocultamiento seguro */
   opacity: 0;
   visibility: hidden;
@@ -446,7 +446,12 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
 }
 
 .mobile-menu__actions .btn--outline {
-  border-color: rgba(255,255,255,0.4);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.mobile-menu__actions .btn--outline:hover {
+  background: var(--green);
   color: var(--white);
 }
 
@@ -1488,79 +1493,6 @@ input, select, textarea { font-family: inherit; font-size: 1rem; }
   font-weight: 700;
   color: var(--navy);
 }
-
-/* Auth Form */
-.auth-form__group {
-  margin-bottom: var(--space-lg);
-}
-
-.auth-form__group label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--gray-700);
-  margin-bottom: 0.35rem;
-}
-
-.auth-form__group input,
-.auth-form__group select {
-  width: 100%;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--gray-200);
-  border-radius: var(--radius-md);
-  transition: border-color var(--duration-fast) ease;
-  background: var(--gray-50);
-  font-size: 0.95rem;
-}
-
-.auth-form__group input:focus,
-.auth-form__group select:focus {
-  outline: none;
-  border-color: var(--green);
-  background: var(--white);
-  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
-}
-
-.auth-form__group input.error {
-  border-color: var(--error);
-}
-
-.auth-form__error {
-  display: block;
-  font-size: 0.8rem;
-  color: var(--error);
-  margin-top: 0.25rem;
-  min-height: 1.2em;
-}
-
-.auth-form__strength {
-  height: 4px;
-  background: var(--gray-200);
-  border-radius: 2px;
-  margin-top: 0.5rem;
-  overflow: hidden;
-}
-
-.auth-form__strength-bar {
-  height: 100%;
-  width: 0;
-  border-radius: 2px;
-  transition: all var(--duration-fast) ease;
-}
-
-.auth-form__switch {
-  text-align: center;
-  font-size: 0.9rem;
-  color: var(--gray-600);
-  margin-top: var(--space-lg);
-}
-
-.auth-form__switch a {
-  color: var(--green);
-  font-weight: 600;
-}
-
-.auth-form__switch a:hover { text-decoration: underline; }
 
 /* ═══════════════════════════════════════════
    PARTICLE STYLES
